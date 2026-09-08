@@ -12,8 +12,8 @@ const STREAM_SRC =
 
   <main class="flex-1">
     <section class="relative bg-steel-950">
-      {/* Mobile: stream stays fully visible; copy sits below. Desktop: overlay on media. */}
-      <div class="relative w-full overflow-hidden h-[min(48svh,420px)] sm:h-auto sm:pt-[54.32098765432099%]">
+      {/* Mobile: stream stays fully visible at native aspect; copy sits below. Desktop: overlay on media. */}
+      <div class="relative w-full overflow-hidden" style="padding-top: 54.32098765432099%;">
         <iframe
           src={STREAM_SRC}
           title="ABQ.Builders hero video"
@@ -44,7 +44,7 @@ const STREAM_SRC =
           </div>
         </div>
       </div>
-      <div class="bg-steel-950 px-4 pb-8 pt-6 sm:hidden">
+      <div class="relative z-10 bg-steel-950 px-4 pb-8 pt-6 sm:hidden">
         <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-rust-300">
           Albuquerque · Custom · Production · Remodel
         </p>
