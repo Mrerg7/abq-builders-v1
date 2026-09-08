@@ -13,7 +13,7 @@ const STREAM_SRC =
   <main class="flex-1">
     <section class="relative bg-steel-950">
       {/* Mobile: stream stays fully visible; copy sits below. Desktop: overlay on media. */}
-      <div class="relative w-full overflow-hidden aspect-[16/11] sm:aspect-auto sm:pt-[54.32098765432099%]">
+      <div class="relative w-full overflow-hidden h-[min(48svh,420px)] sm:h-auto sm:pt-[54.32098765432099%]">
         <iframe
           src={STREAM_SRC}
           title="ABQ.Builders hero video"
