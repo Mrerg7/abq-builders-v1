@@ -5,6 +5,25 @@ import Footer from '../components/Footer.astro';
 
 const STREAM_SRC =
   'https://customer-wa9cpywo3l4jte5c.cloudflarestream.com/37b26a57eea1c0196621e119e8ee1d47/iframe?muted=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-wa9cpywo3l4jte5c.cloudflarestream.com%2F37b26a57eea1c0196621e119e8ee1d47%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false';
+
+const faqs = [
+  {
+    q: 'What is ABQ.Builders?',
+    a: 'ABQ.Builders is a category-exact domain built for a custom home builder, production builder, or builder group serving the Albuquerque metro.',
+  },
+  {
+    q: 'Is the abq.builders domain available to acquire?',
+    a: 'Yes. The domain is available for $100,000. Inquiries are handled confidentially through sales@desertrich.com.',
+  },
+  {
+    q: 'Why does a .builders domain matter for an Albuquerque builder?',
+    a: 'It matches the exact city-plus-category search habit. Home buyers already search for Albuquerque builders, and a purpose-built .builders TLD reinforces the brand in search results, on bid covers, and on jobsite signage.',
+  },
+  {
+    q: 'How do I make an offer or ask a question?',
+    a: 'Email sales@desertrich.com with the subject line "Domain Inquiry: ABQ.Builders". You can expect a response within one to two business days.',
+  },
+];
 ---
 
 <Layout>
@@ -136,6 +155,43 @@ const STREAM_SRC =
       </div>
     </section>
 
+    <section id="faq" class="section-padding bg-white">
+      <div class="container-narrow max-w-3xl">
+        <h2 class="font-display text-3xl font-semibold uppercase tracking-wide text-steel-950 sm:text-4xl">Frequently asked questions</h2>
+        <div class="mt-8 space-y-4">
+          {faqs.map((item) => (
+            <details class="group rounded-xl border border-steel-200 bg-steel-50 p-5 sm:p-6">
+              <summary class="cursor-pointer list-none font-semibold text-steel-950">
+                {item.q}
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-steel-600 sm:text-base">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section-padding bg-steel-50">
+      <div class="container-narrow max-w-3xl">
+        <h2 class="font-display text-3xl font-semibold uppercase tracking-wide text-steel-950 sm:text-4xl">Insights</h2>
+        <p class="mt-4 text-base text-steel-600 sm:text-lg">
+          Notes on building in the Albuquerque metro and why a category-exact domain carries weight.
+        </p>
+        <div class="mt-8">
+          <a
+            href="/insights/albuquerque-builders/"
+            class="card block transition hover:border-rust-300 hover:shadow-md"
+          >
+            <span class="font-display text-2xl font-semibold uppercase tracking-wide text-steel-950">Builders in Albuquerque</span>
+            <span class="mt-2 block text-sm leading-relaxed text-steel-600">
+              A high-desert custom and production builder brand concept for the Albuquerque metro.
+            </span>
+            <span class="mt-4 inline-block text-sm font-semibold text-rust-700">Read the note →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="border-t border-steel-200 bg-steel-50 py-10 sm:py-12">
       <div class="container-narrow text-center">
         <p class="mx-auto max-w-2xl text-xs leading-relaxed text-steel-500 sm:text-sm">
@@ -144,6 +200,16 @@ const STREAM_SRC =
       </div>
     </section>
   </main>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a },
+    })),
+  })} />
 
   <Footer />
 </Layout>

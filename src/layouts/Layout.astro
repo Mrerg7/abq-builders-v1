@@ -33,11 +33,22 @@ const siteName = 'ABQ.Builders';
     <link rel="canonical" href={canonical} />
     <meta name="google-site-verification" content="cbpwazryrqmbfVlgWkA5t8RwCq68dAodJ1rn7Nlq2bY" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="preconnect" href="https://customer-wa9cpywo3l4jte5c.cloudflarestream.com" />
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="en_US" />
 
@@ -45,16 +56,37 @@ const siteName = 'ABQ.Builders';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#1f2225" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "WebSite",
+      "@type": "Organization",
+      "@id": "https://abq.builders/#organization",
       "name": siteName,
       "url": "https://abq.builders",
-      "description": description
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://abq.builders/favicon.svg"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "sales@desertrich.com",
+        "contactType": "sales",
+        "availableLanguage": "en"
+      },
+      "sameAs": []
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://abq.builders/#website",
+      "name": siteName,
+      "url": "https://abq.builders",
+      "description": description,
+      "publisher": { "@id": "https://abq.builders/#organization" }
     })} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -64,7 +96,8 @@ const siteName = 'ABQ.Builders';
       "url": canonical,
       "primaryImageOfPage": { "@type": "ImageObject", "url": ogImage },
       "datePublished": "2026-09-08",
-      "dateModified": "2026-09-08"
+      "dateModified": "2026-09-08",
+      "isPartOf": { "@id": "https://abq.builders/#website" }
     })} />
   </head>
   <body class="min-h-screen flex flex-col overflow-x-hidden">
